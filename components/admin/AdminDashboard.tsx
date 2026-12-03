@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { ResponseCard } from "@/components/admin/ResponseCard";
 import { QuestionDeck } from "@/components/admin/QuestionDeck";
 import { TakeawayChart } from "@/components/admin/TakeawayChart";
+import { MessageWall } from "@/components/admin/MessageWall";
 import { exportCsv, exportJson } from "@/utils/export";
 import { TAKEAWAY_OPTIONS, type FarewellResponse } from "@/types";
 
@@ -18,7 +19,7 @@ interface AdminDashboardProps {
 
 type SortOrder = "newest" | "oldest";
 type Filter = "all" | (typeof TAKEAWAY_OPTIONS)[number];
-type Tab = "responden" | "questions" | "grafik";
+type Tab = "responden" | "pesan" | "kesan" | "questions" | "grafik";
 
 const PAGE_SIZE = 6;
 
@@ -116,6 +117,8 @@ export function AdminDashboard({
       <nav className="mt-6 flex gap-2" aria-label="Admin sections">
         {([
           ["responden", "Responden", responses.length],
+          ["pesan", "Pesan", responses.length],
+          ["kesan", "Kesan", responses.length],
           ["questions", "Pertanyaan", responses.length],
           ["grafik", "Grafik", responses.length],
         ] as const).map(([key, label, count]) => {
@@ -146,6 +149,14 @@ export function AdminDashboard({
       ) : tab === "grafik" ? (
         <div className="mt-8">
           <TakeawayChart responses={responses} />
+        </div>
+      ) : tab === "pesan" ? (
+        <div className="mt-8">
+          <MessageWall responses={responses} field="message" />
+        </div>
+      ) : tab === "kesan" ? (
+        <div className="mt-8">
+          <MessageWall responses={responses} field="impression" />
         </div>
       ) : (
         <>
