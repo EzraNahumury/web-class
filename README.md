@@ -13,13 +13,18 @@ serif type, handwritten notes — not a web form.
 
 - **Landing** (`/`) — an editorial hero that invites you to start.
 - **Reflection form** (`/reflect`) — a 4-step form:
-  1. A reflective "deep question" (randomly chosen from a curated pool).
+  1. A reflective "deep question" the participant **writes themselves**
+     (kept positive — no personal or traumatic content; examples are offered
+     as inspiration).
   2. Your impression of PB.
   3. A message to remember.
-  4. What you take with you (single-select card: one of five values).
+  4. What you take with you (multi-select cards: one or more of five values).
 - **Thank-you** (`/thank-you`) — shown only after the database confirms the save.
-- **Admin** (`/admin`) — password-protected dashboard to read, filter, search,
-  sort, and export (CSV / JSON) every response.
+- **Admin** (`/admin`) — password-protected dashboard with two sections:
+  - **Responden** — read, filter, search, sort, paginate, and export
+    (CSV / JSON) every response.
+  - **Pertanyaan** — a shuffled deck of the questions participants wrote;
+    each card is covered by a number, click it to reveal, "Tutup" to cover.
 
 Responses are **anonymous** — no name, email, or phone is requested.
 
@@ -74,8 +79,7 @@ Table `public.farewell_responses`:
 | Column | Type | Notes |
 | --- | --- | --- |
 | `id` | `uuid` | primary key, `gen_random_uuid()` |
-| `deep_question` | `text` | required, 1–2000 chars (the answer to Field 01) |
-| `deep_question_prompt` | `text` | the reflective question shown (nullable) |
+| `deep_question` | `text` | required, 1–2000 chars (the question the participant wrote) |
 | `impression` | `text` | required, 1–2000 chars |
 | `message` | `text` | required, 1–2000 chars |
 | `takeaway` | `text[]` | one or more of the five allowed values (CHECK) |
@@ -139,10 +143,11 @@ include a UTF-8 BOM so Excel opens them with correct characters.
 
 ## 13. Configuration
 
-- **Deep question mode** — edit [`lib/questions.ts`](lib/questions.ts):
-  - `QUESTION_MODE = "random"` shows a random question per visitor (default).
-  - `QUESTION_MODE = "fixed"` shows the same `FIXED_QUESTION_INDEX` to everyone.
-  - Add or edit questions in the `DEEP_QUESTIONS` array.
+- **Example questions** — edit the `EXAMPLE_QUESTIONS` array in
+  [`lib/questions.ts`](lib/questions.ts). These are shown in Step 01 only as
+  inspiration; each participant still writes their own question.
+- **Responses per page** — `PAGE_SIZE` in
+  [`components/admin/AdminDashboard.tsx`](components/admin/AdminDashboard.tsx).
 
 ## 14. Project structure
 

@@ -83,11 +83,10 @@ export function ResponseCard({ response, index }: ResponseCardProps) {
       </header>
 
       <div className="grid gap-5">
-        <Field
-          label={STEP.deep_question.label}
-          question={response.deep_question_prompt || "Pertanyaan reflektif"}
-        >
-          <Answer value={response.deep_question} />
+        <Field label={STEP.deep_question.label}>
+          <p className="whitespace-pre-wrap font-serif text-lg italic leading-relaxed text-charcoal">
+            {response.deep_question}
+          </p>
         </Field>
 
         <div className="rule" />

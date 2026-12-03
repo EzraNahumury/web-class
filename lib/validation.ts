@@ -53,7 +53,6 @@ export interface ValidationResult {
   /** Cleaned, validated payload (only present when ok === true). */
   data?: {
     deep_question: string;
-    deep_question_prompt: string;
     impression: string;
     message: string;
     takeaway: Takeaway[];
@@ -68,12 +67,6 @@ export function validateResponse(raw: Partial<ResponseInput>): ValidationResult 
   const errors: Record<string, string> = {};
 
   const deep_question = sanitizeText(raw.deep_question);
-  // Metadata: the prompt shown for Field 01. Not user-authored, so no length
-  // error — just sanitize and cap it.
-  const deep_question_prompt = sanitizeText(raw.deep_question_prompt).slice(
-    0,
-    300
-  );
   const impression = sanitizeText(raw.impression);
   const message = sanitizeText(raw.message);
   const takeaway = normalizeTakeaway(raw.takeaway);
@@ -104,7 +97,6 @@ export function validateResponse(raw: Partial<ResponseInput>): ValidationResult 
     data: ok
       ? {
           deep_question,
-          deep_question_prompt,
           impression,
           message,
           takeaway: takeaway as Takeaway[],

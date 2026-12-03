@@ -12,11 +12,12 @@ export interface TextStep {
 export const TEXT_STEPS: TextStep[] = [
   {
     key: "deep_question",
-    label: "01 / A Little Reflection",
-    heading: "Let's look back a little deeper.",
+    label: "01 / A Deep Question",
+    heading: "Tulis satu pertanyaan reflektifmu.",
     description:
-      "Some moments stay with us longer than we expect. Take a moment to reflect.",
-    placeholder: "Take your time. Write whatever comes to mind...",
+      "Buat satu pertanyaan reflektif yang bermakna untuk direnungkan teman-teman. Jaga tetap positif — hindari hal yang terlalu pribadi atau menyakitkan.",
+    placeholder:
+      "Tulis pertanyaanmu di sini... (contoh: Momen PB apa yang ingin kamu ulang?)",
   },
   {
     key: "impression",

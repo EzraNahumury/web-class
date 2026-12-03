@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion, type Variants } from "motion/react";
@@ -13,7 +13,7 @@ import {
   TAKEAWAY_STEP,
   TOTAL_STEPS,
 } from "@/components/form/steps";
-import { pickDeepQuestion } from "@/lib/questions";
+import { EXAMPLE_QUESTIONS } from "@/lib/questions";
 import { validateResponse } from "@/lib/validation";
 import type { Takeaway } from "@/types";
 
@@ -38,7 +38,6 @@ export function ReflectionForm() {
 
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [deepQuestion, setDeepQuestion] = useState("");
 
   const [answers, setAnswers] = useState<Record<TextKey, string>>({
     deep_question: "",
@@ -51,14 +50,6 @@ export function ReflectionForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  // Choose the reflective question on the client only, after hydration. Doing
-  // it during render would bake one random value into the static shell and a
-  // different one on the client, causing a hydration mismatch.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDeepQuestion(pickDeepQuestion());
-  }, []);
 
   const isTakeawayStep = step === TEXT_STEPS.length;
   const currentText = !isTakeawayStep ? TEXT_STEPS[step] : null;
@@ -128,7 +119,6 @@ export function ReflectionForm() {
 
     const payload = {
       deep_question: answers.deep_question,
-      deep_question_prompt: deepQuestion,
       impression: answers.impression,
       message: answers.message,
       takeaway,
@@ -248,13 +238,6 @@ export function ReflectionForm() {
             <div className="mt-9">
               {currentText ? (
                 <>
-                  {currentText.key === "deep_question" && (
-                    <figure className="mb-6 border-l-2 border-terracotta/60 pl-5">
-                      <blockquote className="font-serif text-2xl italic leading-snug text-charcoal">
-                        {deepQuestion || " "}
-                      </blockquote>
-                    </figure>
-                  )}
                   <Textarea
                     id={currentText.key}
                     value={answers[currentText.key]}
@@ -263,6 +246,25 @@ export function ReflectionForm() {
                     error={errors[currentText.key]}
                     autoFocus
                   />
+                  {currentText.key === "deep_question" && (
+                    <div className="mt-5">
+                      <p className="eyebrow mb-2 text-[0.62rem]">
+                        Butuh inspirasi? Klik untuk pakai, lalu ubah
+                      </p>
+                      <div className="flex flex-col gap-2">
+                        {EXAMPLE_QUESTIONS.map((ex) => (
+                          <button
+                            key={ex}
+                            type="button"
+                            onClick={() => setAnswer("deep_question", ex)}
+                            className="rounded-[var(--radius-card)] border border-line bg-paper/60 px-4 py-2.5 text-left font-serif text-sm italic text-charcoal-soft transition-colors hover:border-terracotta/50 hover:text-charcoal"
+                          >
+                            {ex}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </>
               ) : (
                 <>
