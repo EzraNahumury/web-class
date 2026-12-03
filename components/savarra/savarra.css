@@ -53,10 +53,17 @@
     );
 }
 
-.sv-scrim {
+.sv-topo {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
+}
+
+.sv-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     to top,
@@ -69,7 +76,7 @@
 .sv-overlay {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Responsive text swaps (desktop vs mobile wording). */

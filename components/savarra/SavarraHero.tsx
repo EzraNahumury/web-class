@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, type Variants } from "motion/react";
 import { slatWordmark } from "@/components/savarra/slatWordmark";
+import Topography from "@/components/savarra/Topography";
 import "./savarra.css";
 
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
@@ -86,6 +87,30 @@ export function SavarraHero() {
   return (
     <section id="top" className="sv-root">
       <div className="sv-bg" aria-hidden />
+
+      {/* Animated contour-map background (React Bits Topography), warm-tinted. */}
+      <div className="sv-topo" aria-hidden>
+        <Topography
+          color="#e7b887"
+          lineCount={20}
+          lineWidth={1.1}
+          elevation={1}
+          foreground={0.28}
+          tilt={38}
+          speed={0.14}
+          direction="forward"
+          morph={0.18}
+          glow={0.5}
+          depthOfField={0.35}
+          fog={0.5}
+          opacity={0.55}
+          mouseInteraction
+          hoverEffect="light"
+          clickEffect="none"
+          markers="none"
+        />
+      </div>
+
       <div className="sv-scrim" aria-hidden />
 
       <div className="sv-overlay">
