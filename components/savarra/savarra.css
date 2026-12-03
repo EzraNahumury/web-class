@@ -1,0 +1,449 @@
+/* ===================================================================
+   SAVARRA — Section 1 hero (initial view). Campfire-umber palette.
+   Plain global CSS (sv- prefixed) because this project's Turbopack rule
+   routes every *.css through the Tailwind loader, which breaks CSS Modules.
+   All desktop sizes are calc(N * var(--u)) on a 1440×900 frame.
+   =================================================================== */
+
+.sv-root {
+  --u: min(100vw / 1440, 100vh / 900);
+  --serif: var(--font-cormorant), Georgia, serif;
+  --label: var(--font-krona), Arial, sans-serif;
+  --wide: var(--font-syncopate), Arial, sans-serif;
+
+  --dark: #120c07;
+  --stage: #edd9cf;
+  --cream: #f0e2d4;
+  --ember: #c9926a;
+  --sand: #c09272;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--sand);
+  color: var(--cream);
+  isolation: isolate;
+}
+
+.sv-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--sand);
+  /* Warm golden-hour backdrop + a soft glow behind the wordmark. */
+  background-image:
+    radial-gradient(
+      52% 42% at 50% 66%,
+      rgba(240, 226, 212, 0.26) 0%,
+      rgba(240, 226, 212, 0) 70%
+    ),
+    radial-gradient(
+      120% 85% at 50% 115%,
+      rgba(110, 78, 58, 0.55) 0%,
+      rgba(110, 78, 58, 0) 55%
+    ),
+    linear-gradient(
+      180deg,
+      #d6ac84 0%,
+      #c09272 40%,
+      #9c7257 74%,
+      #6f4e3a 100%
+    );
+}
+
+.sv-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(18, 12, 7, 0.62) 0%,
+    rgba(18, 12, 7, 0.38) 26%,
+    transparent 52%
+  );
+}
+
+.sv-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Responsive text swaps (desktop vs mobile wording). */
+.sv-deskOnly { display: inline; }
+.sv-mobOnly { display: none; }
+
+/* ---------- Nav ---------- */
+.sv-nav {
+  position: absolute;
+  top: calc(30 * var(--u));
+  left: 0;
+  right: 0;
+  height: calc(40 * var(--u));
+  padding: 0 calc(36 * var(--u)) 0 calc(28 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sv-navSide {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.sv-navLeft {
+  gap: calc(42 * var(--u));
+  justify-content: flex-start;
+}
+
+.sv-navRight {
+  gap: calc(26 * var(--u));
+  justify-content: flex-end;
+}
+
+.sv-navLink {
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: max(11px, calc(13 * var(--u)));
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sv-burger {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--cream);
+}
+
+.sv-burgerLines {
+  width: calc(30 * var(--u));
+  height: calc(13 * var(--u));
+  border-top: calc(2 * var(--u)) solid var(--cream);
+  border-bottom: calc(2 * var(--u)) solid var(--cream);
+}
+
+.sv-logo {
+  font-family: var(--wide);
+  font-weight: 700;
+  font-size: max(16px, calc(30 * var(--u)));
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sv-pill {
+  display: inline-flex;
+  align-items: center;
+  height: calc(35 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--cream);
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: max(11px, calc(12.5 * var(--u)));
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- Investment label ---------- */
+.sv-investLabel {
+  position: absolute;
+  left: calc(52 * var(--u));
+  top: calc(132 * var(--u));
+  margin: 0;
+  font-weight: 400;
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: max(12px, calc(22 * var(--u)));
+  color: var(--cream);
+  display: flex;
+  gap: 0.4em;
+}
+
+/* ---------- Wordmark ---------- */
+.sv-wordmarkW {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(calc(176 * var(--u)), 8px);
+  width: calc(980 * var(--u));
+  height: calc(182 * var(--u));
+  filter: drop-shadow(0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(10, 6, 3, 0.55));
+}
+
+.sv-wordmarkCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Badge ---------- */
+.sv-badge {
+  position: absolute;
+  left: calc(50% - 58 * var(--u));
+  bottom: max(calc(372 * var(--u)), calc(18px + 182 * var(--u)));
+  width: calc(146 * var(--u));
+  height: calc(146 * var(--u));
+  border-radius: 50%;
+  border: calc(1.5 * var(--u)) solid rgba(240, 226, 212, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: max(11px, calc(12 * var(--u)));
+  line-height: 1.35;
+}
+
+/* ---------- Info row ---------- */
+.sv-infoRow {
+  position: absolute;
+  left: calc(425 * var(--u));
+  right: calc(10 * var(--u));
+  bottom: calc(52 * var(--u));
+  display: flex;
+}
+
+.sv-infoCol {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding: 0 calc(18 * var(--u));
+}
+
+.sv-infoCol + .sv-infoCol::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(-6 * var(--u));
+  bottom: calc(-6 * var(--u));
+  width: calc(1.5 * var(--u));
+  background: var(--cream);
+}
+
+.sv-infoTitle {
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: max(11px, calc(13.5 * var(--u)));
+  color: var(--cream);
+}
+
+.sv-infoSub {
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: max(11px, calc(9.5 * var(--u)));
+  opacity: 0.9;
+  margin-top: calc(6 * var(--u));
+}
+
+/* ---------- Sound icon ---------- */
+.sv-sound {
+  position: fixed;
+  left: calc(18 * var(--u));
+  bottom: calc(22 * var(--u));
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(3 * var(--u));
+  height: calc(26 * var(--u));
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sv-soundBar {
+  width: calc(2 * var(--u));
+  min-width: 2px;
+  height: 100%;
+  background: var(--cream);
+  transform-origin: bottom;
+  animation: sv-eq 1s ease-in-out infinite alternate;
+}
+
+.sv-soundBar:nth-child(1) { animation-delay: -0.3s; }
+.sv-soundBar:nth-child(2) { animation-delay: -0.6s; }
+.sv-soundBar:nth-child(3) { animation-delay: -0.15s; }
+.sv-soundBar:nth-child(4) { animation-delay: -0.45s; }
+.sv-soundBar:nth-child(5) { animation-delay: 0s; }
+
+.sv-sound.sv-soundOff .sv-soundBar {
+  animation-play-state: paused;
+  height: 45%;
+}
+
+@keyframes sv-eq {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+/* ===================================================================
+   Mobile / small screens (< 992px): --u = 100vw/390
+   =================================================================== */
+/* ===================================================================
+   Mobile / small screens (< 992px)
+   The desktop hero is absolutely positioned on a 1440×900 grid, which
+   does not translate to a phone. On mobile we switch to a clean vertical
+   flow: nav, label, big wordmark + CTA centered, info stacked at the base.
+   =================================================================== */
+@media (max-width: 991px) {
+  .sv-root {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .sv-deskOnly { display: none; }
+  .sv-mobOnly { display: inline; }
+  .sv-hideSmall { display: none; }
+
+  /* Overlay becomes the flow container. */
+  .sv-overlay {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 22px 86px;
+  }
+
+  /* Nav: burger (icon) left, START pill right. */
+  .sv-nav {
+    position: static;
+    height: auto;
+    padding: 0;
+    gap: 12px;
+  }
+
+  .sv-burgerLines {
+    width: 26px;
+    height: 11px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+  }
+
+  .sv-pill {
+    height: 34px;
+    padding: 0 18px;
+    font-size: 11px;
+  }
+
+  /* Label: centered, wraps gracefully. */
+  .sv-investLabel {
+    position: static;
+    margin: 28px 0 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 0.4em;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-align: center;
+  }
+
+  /* Wordmark: centered, large, in the vertical middle. */
+  .sv-wordmarkW {
+    position: static;
+    transform: none;
+    width: 90vw;
+    max-width: 440px;
+    height: 23vw;
+    max-height: 112px;
+    margin: auto auto 0;
+    filter: drop-shadow(0 2px 10px rgba(10, 6, 3, 0.5));
+  }
+
+  /* Primary CTA below the wordmark. */
+  .sv-badge {
+    position: static;
+    transform: none;
+    left: auto;
+    bottom: auto;
+    width: 108px;
+    height: 108px;
+    margin: 26px auto 0;
+    border-width: 1.5px;
+    font-size: 11px;
+  }
+
+  /* Info: stacked at the bottom with hairline separators. */
+  .sv-infoRow {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: auto;
+    padding-top: 28px;
+    flex-direction: column;
+  }
+
+  .sv-infoCol {
+    padding: 13px 0;
+    border-top: 1px solid rgba(240, 226, 212, 0.22);
+  }
+
+  .sv-infoCol:first-child {
+    border-top: none;
+  }
+
+  .sv-infoCol + .sv-infoCol::before {
+    display: none;
+  }
+
+  .sv-infoTitle {
+    font-size: 12px;
+  }
+
+  .sv-infoSub {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  /* Sound icon tucked bottom-left, clear of content. */
+  .sv-sound {
+    left: 18px;
+    right: auto;
+    bottom: 16px;
+    height: 20px;
+    gap: 3px;
+  }
+
+  .sv-soundBar {
+    width: 2px;
+  }
+}
+
+/* Landscape phones: keep the wordmark from getting too tall. */
+@media (max-width: 991px) and (orientation: landscape) {
+  .sv-wordmarkW {
+    width: 70vw;
+    height: 14vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-soundBar {
+    animation: none;
+    height: 70%;
+  }
+}
