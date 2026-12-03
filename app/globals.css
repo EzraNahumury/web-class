@@ -117,3 +117,9 @@ body > * {
     scroll-behavior: auto;
   }
 }
+
+/* Background-music equalizer bars */
+@keyframes bm-eq {
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1); }
+}

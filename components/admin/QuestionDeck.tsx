@@ -70,7 +70,17 @@ export function QuestionDeck({ responses }: QuestionDeckProps) {
           const isOpen = !!open[item.id];
           const number = String(i + 1).padStart(2, "0");
           return (
-            <div key={item.id} className="[perspective:1200px]">
+            <motion.div
+              key={`${item.id}-${seed}`}
+              className="[perspective:1200px]"
+              initial={{ opacity: 0, scale: 0.85, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                duration: 0.4,
+                delay: i * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
               <motion.div
                 className="relative h-48 w-full [transform-style:preserve-3d]"
                 animate={{ rotateY: isOpen ? 180 : 0 }}
@@ -108,7 +118,7 @@ export function QuestionDeck({ responses }: QuestionDeckProps) {
                   </button>
                 </div>
               </motion.div>
-            </div>
+            </motion.div>
           );
         })}
       </div>

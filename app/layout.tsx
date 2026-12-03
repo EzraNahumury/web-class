@@ -7,6 +7,7 @@ import {
   Krona_One,
 } from "next/font/google";
 import "./globals.css";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -60,7 +61,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${dmSans.variable} ${caveat.variable} ${syncopate.variable} ${kronaOne.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <BackgroundMusic />
+      </body>
     </html>
   );
 }

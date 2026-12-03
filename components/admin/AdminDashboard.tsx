@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ResponseCard } from "@/components/admin/ResponseCard";
 import { QuestionDeck } from "@/components/admin/QuestionDeck";
+import { TakeawayChart } from "@/components/admin/TakeawayChart";
 import { exportCsv, exportJson } from "@/utils/export";
 import { TAKEAWAY_OPTIONS, type FarewellResponse } from "@/types";
 
@@ -16,7 +17,7 @@ interface AdminDashboardProps {
 
 type SortOrder = "newest" | "oldest";
 type Filter = "all" | (typeof TAKEAWAY_OPTIONS)[number];
-type Tab = "responden" | "questions";
+type Tab = "responden" | "questions" | "grafik";
 
 const PAGE_SIZE = 6;
 
@@ -114,6 +115,7 @@ export function AdminDashboard({
         {([
           ["responden", "Responden", responses.length],
           ["questions", "Pertanyaan", responses.length],
+          ["grafik", "Grafik", responses.length],
         ] as const).map(([key, label, count]) => {
           const active = tab === key;
           return (
@@ -138,6 +140,10 @@ export function AdminDashboard({
       {tab === "questions" ? (
         <div className="mt-8">
           <QuestionDeck responses={responses} />
+        </div>
+      ) : tab === "grafik" ? (
+        <div className="mt-8">
+          <TakeawayChart responses={responses} />
         </div>
       ) : (
         <>
