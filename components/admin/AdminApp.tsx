@@ -61,6 +61,16 @@ export function AdminApp() {
     };
   }, [fetchResponses]);
 
+  const deleteResponse = useCallback(async (id: string) => {
+    const res = await fetch(`/api/admin/responses/${id}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      throw new Error("delete failed");
+    }
+    setResponses((prev) => prev.filter((r) => r.id !== id));
+  }, []);
+
   async function handleLogout() {
     try {
       await fetch("/api/admin/logout", { method: "POST" });
@@ -107,6 +117,7 @@ export function AdminApp() {
       responses={responses}
       onLogout={handleLogout}
       onRefresh={() => fetchResponses(true)}
+      onDelete={deleteResponse}
       refreshing={refreshing}
     />
   );

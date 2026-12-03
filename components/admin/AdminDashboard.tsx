@@ -12,6 +12,7 @@ interface AdminDashboardProps {
   responses: FarewellResponse[];
   onLogout: () => void;
   onRefresh: () => void;
+  onDelete: (id: string) => Promise<void>;
   refreshing: boolean;
 }
 
@@ -25,6 +26,7 @@ export function AdminDashboard({
   responses,
   onLogout,
   onRefresh,
+  onDelete,
   refreshing,
 }: AdminDashboardProps) {
   const [tab, setTab] = useState<Tab>("responden");
@@ -227,7 +229,12 @@ export function AdminDashboard({
             <>
               <div className="grid gap-5">
                 {paged.map((r, i) => (
-                  <ResponseCard key={r.id} response={r} index={start + i} />
+                  <ResponseCard
+                    key={r.id}
+                    response={r}
+                    index={start + i}
+                    onDelete={onDelete}
+                  />
                 ))}
               </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import type { FarewellResponse } from "@/types";
 import { TEXT_STEPS, TAKEAWAY_STEP } from "@/components/form/steps";
@@ -32,6 +32,7 @@ function formatDate(iso: string): string {
 interface ResponseCardProps {
   response: FarewellResponse;
   index: number;
+  onDelete?: (id: string) => Promise<void>;
 }
 
 /** One numbered field: label (with step number), the question, the answer. */
@@ -65,7 +66,24 @@ function Answer({ value }: { value: string }) {
   );
 }
 
-export function ResponseCard({ response, index }: ResponseCardProps) {
+export function ResponseCard({ response, index, onDelete }: ResponseCardProps) {
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function handleDelete() {
+    if (!onDelete) return;
+    setDeleting(true);
+    setFailed(false);
+    try {
+      await onDelete(response.id);
+      // Parent removes this card from state, so it unmounts on success.
+    } catch {
+      setDeleting(false);
+      setFailed(true);
+    }
+  }
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 12 }}
@@ -77,10 +95,50 @@ export function ResponseCard({ response, index }: ResponseCardProps) {
         <span className="font-serif text-2xl text-charcoal-soft/50 tabular-nums">
           {String(index + 1).padStart(3, "0")}
         </span>
-        <time className="font-sans text-xs text-charcoal-soft/70">
-          {formatDate(response.created_at)}
-        </time>
+        <div className="flex items-center gap-4">
+          <time className="font-sans text-xs text-charcoal-soft/70">
+            {formatDate(response.created_at)}
+          </time>
+          {onDelete &&
+            (confirming ? (
+              <span className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleDelete}
+                  disabled={deleting}
+                  className="rounded-full bg-terracotta px-3 py-1 font-sans text-xs text-cream transition-opacity hover:opacity-90 disabled:opacity-60"
+                >
+                  {deleting ? "Menghapus…" : "Ya, hapus"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirming(false);
+                    setFailed(false);
+                  }}
+                  disabled={deleting}
+                  className="font-sans text-xs text-charcoal-soft underline-offset-4 hover:underline"
+                >
+                  Batal
+                </button>
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirming(true)}
+                className="font-sans text-xs text-charcoal-soft/70 transition-colors hover:text-terracotta"
+              >
+                Hapus
+              </button>
+            ))}
+        </div>
       </header>
+
+      {failed && (
+        <p role="alert" className="mb-4 font-sans text-xs text-terracotta">
+          Gagal menghapus. Coba lagi.
+        </p>
+      )}
 
       <div className="grid gap-5">
         <Field label={STEP.deep_question.label}>
