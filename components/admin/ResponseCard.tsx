@@ -1,7 +1,9 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import type { FarewellResponse } from "@/types";
+import { TEXT_STEPS, TAKEAWAY_STEP } from "@/components/form/steps";
 
 const takeawayTone: Record<string, string> = {
   "Tekanan Belajar": "text-terracotta border-terracotta/40",
@@ -10,6 +12,8 @@ const takeawayTone: Record<string, string> = {
   "Tanggung Jawab": "text-olive border-olive/40",
   Keluarga: "text-terracotta border-terracotta/40",
 };
+
+const STEP = Object.fromEntries(TEXT_STEPS.map((s) => [s.key, s]));
 
 function formatDate(iso: string): string {
   try {
@@ -30,14 +34,34 @@ interface ResponseCardProps {
   index: number;
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+/** One numbered field: label (with step number), the question, the answer. */
+function Field({
+  label,
+  question,
+  children,
+}: {
+  label: string;
+  question?: string | null;
+  children: ReactNode;
+}) {
   return (
     <div>
-      <p className="eyebrow mb-1.5 text-[0.62rem]">{label}</p>
-      <p className="whitespace-pre-wrap font-serif text-lg leading-relaxed text-charcoal">
-        {value}
-      </p>
+      <p className="eyebrow mb-1 text-[0.62rem]">{label}</p>
+      {question && (
+        <p className="mb-2 font-serif text-base italic leading-snug text-charcoal-soft">
+          {question}
+        </p>
+      )}
+      {children}
     </div>
+  );
+}
+
+function Answer({ value }: { value: string }) {
+  return (
+    <p className="whitespace-pre-wrap font-serif text-lg leading-relaxed text-charcoal">
+      {value}
+    </p>
   );
 }
 
@@ -53,29 +77,47 @@ export function ResponseCard({ response, index }: ResponseCardProps) {
         <span className="font-serif text-2xl text-charcoal-soft/50 tabular-nums">
           {String(index + 1).padStart(3, "0")}
         </span>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          {response.takeaway.map((t) => (
-            <span
-              key={t}
-              className={`rounded-full border px-3 py-1 font-sans text-xs font-medium ${
-                takeawayTone[t] ?? "text-charcoal border-line"
-              }`}
-            >
-              {t}
-            </span>
-          ))}
-          <time className="font-sans text-xs text-charcoal-soft/70">
-            {formatDate(response.created_at)}
-          </time>
-        </div>
+        <time className="font-sans text-xs text-charcoal-soft/70">
+          {formatDate(response.created_at)}
+        </time>
       </header>
 
       <div className="grid gap-5">
-        <Field label="A Little Reflection" value={response.deep_question} />
+        <Field
+          label={STEP.deep_question.label}
+          question={response.deep_question_prompt || "Pertanyaan reflektif"}
+        >
+          <Answer value={response.deep_question} />
+        </Field>
+
         <div className="rule" />
-        <Field label="Your Impression" value={response.impression} />
+        <Field
+          label={STEP.impression.label}
+          question={STEP.impression.description}
+        >
+          <Answer value={response.impression} />
+        </Field>
+
         <div className="rule" />
-        <Field label="A Message to Remember" value={response.message} />
+        <Field label={STEP.message.label} question={STEP.message.description}>
+          <Answer value={response.message} />
+        </Field>
+
+        <div className="rule" />
+        <Field label={TAKEAWAY_STEP.label} question={TAKEAWAY_STEP.description}>
+          <div className="flex flex-wrap gap-2">
+            {response.takeaway.map((t) => (
+              <span
+                key={t}
+                className={`rounded-full border px-3 py-1 font-sans text-xs font-medium ${
+                  takeawayTone[t] ?? "text-charcoal border-line"
+                }`}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </Field>
       </div>
     </motion.article>
   );

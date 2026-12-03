@@ -12,6 +12,9 @@ create extension if not exists "pgcrypto";
 create table if not exists public.farewell_responses (
   id            uuid        primary key default gen_random_uuid(),
   deep_question text        not null,
+  -- The exact reflective question (Field 01) shown to the visitor; nullable
+  -- because Field 01 is randomized and older rows predate this column.
+  deep_question_prompt text,
   impression    text        not null,
   message       text        not null,
   -- Field 04 is multi-select: one or more of the allowed values.
@@ -44,6 +47,10 @@ create table if not exists public.farewell_responses (
 --     array_length(takeaway, 1) >= 1
 --     and takeaway <@ array['Tekanan Belajar','Kerjasama','Bahagia','Tanggung Jawab','Keluarga']::text[]
 --   );
+
+-- If the table already exists from an earlier run, add the new column:
+alter table public.farewell_responses
+  add column if not exists deep_question_prompt text;
 
 create index if not exists farewell_responses_created_at_idx
   on public.farewell_responses (created_at desc);

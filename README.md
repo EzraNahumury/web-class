@@ -74,7 +74,8 @@ Table `public.farewell_responses`:
 | Column | Type | Notes |
 | --- | --- | --- |
 | `id` | `uuid` | primary key, `gen_random_uuid()` |
-| `deep_question` | `text` | required, 1–2000 chars |
+| `deep_question` | `text` | required, 1–2000 chars (the answer to Field 01) |
+| `deep_question_prompt` | `text` | the reflective question shown (nullable) |
 | `impression` | `text` | required, 1–2000 chars |
 | `message` | `text` | required, 1–2000 chars |
 | `takeaway` | `text[]` | one or more of the five allowed values (CHECK) |

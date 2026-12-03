@@ -128,6 +128,7 @@ export function ReflectionForm() {
 
     const payload = {
       deep_question: answers.deep_question,
+      deep_question_prompt: deepQuestion,
       impression: answers.impression,
       message: answers.message,
       takeaway,

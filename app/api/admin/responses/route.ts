@@ -28,9 +28,11 @@ export async function GET() {
     );
   }
 
+  // select("*") so a newly added column (e.g. deep_question_prompt) is returned
+  // without this query failing if the migration has not run yet.
   const { data, error } = await supabase
     .from(RESPONSES_TABLE)
-    .select("id, deep_question, impression, message, takeaway, created_at")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
